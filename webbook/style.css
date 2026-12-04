@@ -97,3 +97,12 @@ dialog{color:var(--ink);background:var(--paper);border:1px solid #c8c0af;border-
   .chapter-nav { gap: 8px; margin-right: -26px; }
   .turn-card { min-height: 80px; padding: 12px; }
 }
+
+@media(max-width:500px){
+  .mast-in{flex-direction:column;align-items:flex-start;gap:2px;padding-block:10px 2px}
+  .mast nav{width:100%;gap:14px}
+  .mast nav>*{white-space:nowrap;min-height:40px}
+  .mast nav button span{display:inline}
+  .mast nav [data-act="search"]{margin-left:auto}
+}
+@media(max-width:350px){.mast nav{gap:8px}.mast nav button{gap:4px}}
