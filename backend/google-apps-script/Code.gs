@@ -35,6 +35,14 @@ function reply_(value) {
 }
 function doGet(e) {
   try {
+    if (e && e.parameter && e.parameter.action === 'editionStatus') {
+      const ready = {};
+      ['life', 'teacher'].forEach(book => {
+        const key = editionKey_(book);
+        ready[book] = key ? rateKey_(key) : null;
+      });
+      return reply_({ok:true, editions:ready});
+    }
     if (e && e.parameter && e.parameter.action === 'visitorStats') return visitorStats_();
     if (e && e.parameter && e.parameter.action === 'feedback') return publicFeedback_(e.parameter);
     return reply_({ok:true,service:'questionschool-pdf-registration',feedback:!!sheet_('웹북 소감'),admin:true});
@@ -92,22 +100,57 @@ function doPost(e) {
     if (lock.hasLock()) lock.releaseLock();
   }
 }
+function editionKey_(book) {
+  if (book !== 'life' && book !== 'teacher') return '';
+  const config = sheet_('웹북 도서 설정');
+  if (!config) return '';
+  const row = config.getRange(book === 'life' ? 'A2:B2' : 'A3:B3').getDisplayValues()[0];
+  return row[0] === book && /^[A-Za-z0-9+/]{43}=$/.test(row[1]) ? row[1] : '';
+}
+// Records created before the second edition belong to the first lecture.
+function teacherDownloadCount_() {
+  const saved = PropertiesService.getScriptProperties().getProperty('TEACHER_DOWNLOAD_TOTAL');
+  if (saved !== null) return Number(saved) || 0;
+  const sheet = sheet_('PDF 신청 명단');
+  if (!sheet || sheet.getLastRow() < 2) return 0;
+  const ids = sheet.getRange(2, 1, sheet.getLastRow()-1, 1).getValues();
+  return ids.filter(row => String(row[0]).startsWith('teacher-')).length;
+}
 function savePdf_(v) {
   if (!valid_(v.name,60) || !valid_(v.affiliation,120) || !valid_(v.email,254) || !/^\S+@[^\s@]+\.[^\s@]+$/.test(v.email)) {
     return reply_({ok:false,error:'이름, 소속, 이메일을 확인해 주세요.'});
   }
   const sheet = sheet_('PDF 신청 명단');
   if (!sheet) return reply_({ok:false,error:'관리자 계정에서 setup을 실행해 주세요.'});
-  if (existingRow_(sheet,v.requestId)) return reply_({ok:true});
+  const branded = v.action === 'bookPdf';
+  const book = branded ? v.book : (/^teacher-/.test(v.requestId) ? 'teacher' : 'life');
+  let result = {ok:true};
+  if (branded) {
+    const pdfKey = editionKey_(book);
+    if (!pdfKey) return reply_({ok:false,error:'이 강연록의 PDF를 준비하고 있습니다.'});
+    v.requestId = book + '-' + v.requestId;
+    result = {ok:true,book:book,pdfKey:pdfKey};
+  }
+  const previous = existingRow_(sheet,v.requestId);
+  if (previous) {
+    if (branded && String(previous[4]).toLowerCase() !== plain_(v.email).toLowerCase()) {
+      return reply_({ok:false,error:'신청 정보를 다시 확인해 주세요.'});
+    }
+    return reply_(result);
+  }
   const key = 'pdf-'+rateKey_(v.email.trim().toLowerCase());
   const minute = 'pdf-minute-'+Math.floor(Date.now()/60000);
   if (limited_(key,5) || limited_(minute,40)) return reply_({ok:false,error:'신청이 많습니다. 잠시 뒤 다시 시도해 주세요.'});
   const downloads = pdfDownloadCount_();
-  sheet.appendRow([v.requestId,Utilities.formatDate(new Date(),'Asia/Seoul','yyyy-MM-dd HH:mm:ss'),plain_(v.name),plain_(v.affiliation),plain_(v.email),'2026-11-07','일반 신청']);
-  PropertiesService.getScriptProperties().setProperty('PDF_DOWNLOAD_TOTAL',String(downloads+1));
+  const teacherCount = teacherDownloadCount_();
+  sheet.appendRow([v.requestId,Utilities.formatDate(new Date(),'Asia/Seoul','yyyy-MM-dd HH:mm:ss'),plain_(v.name),plain_(v.affiliation),plain_(v.email),'2026-11-07',book === 'teacher' ? '강연록 2' : branded ? '강연록 1' : '일반 신청']);
+  PropertiesService.getScriptProperties().setProperties({
+    PDF_DOWNLOAD_TOTAL:String(downloads+1),
+    TEACHER_DOWNLOAD_TOTAL:String(teacherCount+(book === 'teacher' ? 1 : 0))
+  });
   SpreadsheetApp.flush();
   count_(key,3600);count_(minute,120);
-  return reply_({ok:true});
+  return reply_(result);
 }
 function saveFeedback_(v) {
   if (!valid_(v.nickname,30) || typeof v.message !== 'string' || v.message.trim().length < 2 || v.message.trim().length > 1500 || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(v.message) || !['public','private'].includes(v.visibility)) {
@@ -177,9 +220,11 @@ function deleteExpiredRequests() {
 function visitorStats_() {
   const sheet = sheet_('웹북 방문 통계');
   const today = Utilities.formatDate(new Date(),'Asia/Seoul','yyyy-MM-dd');
-  if (!sheet || sheet.getLastRow()<2) return reply_({ok:true,visitors:true,total:0,daily:0,downloads:pdfDownloadCount_()});
+  const downloads = pdfDownloadCount_(), teacher = teacherDownloadCount_();
+  const byBook = {life:100+Math.max(0,downloads-teacher),teacher:teacher};
+  if (!sheet || sheet.getLastRow()<2) return reply_({ok:true,visitors:true,total:0,daily:0,downloads:downloads,byBook:byBook});
   const row = sheet.getRange(sheet.getLastRow(),1,1,4).getValues()[0];
-  return reply_({ok:true,visitors:true,total:Number(row[2])||0,daily:visitorDay_(row[0])===today ? Number(row[3])||0 : 0,downloads:pdfDownloadCount_()});
+  return reply_({ok:true,visitors:true,total:Number(row[2])||0,daily:visitorDay_(row[0])===today ? Number(row[3])||0 : 0,downloads:downloads,byBook:byBook});
 }
 function recordVisit_(visitorId) {
   const props = PropertiesService.getScriptProperties();
@@ -216,7 +261,7 @@ function pdfDownloadCount_() {
   const sheet = sheet_('PDF 신청 명단');
   if (!sheet || sheet.getLastRow()<2) return saved;
   const rows = sheet.getRange(2,1,sheet.getLastRow()-1,7).getValues();
-  const current = rows.filter(row => row[0] && row[0]!=='b87473ac-e4c3-4ab0-b752-cfe9e7fdbb70' && row[6]==='일반 신청').length;
+  const current = rows.filter(row => row[0] && row[0]!=='b87473ac-e4c3-4ab0-b752-cfe9e7fdbb70' && ['일반 신청','강연록 1','강연록 2'].includes(row[6])).length;
   return Math.max(saved,current);
 }
 
