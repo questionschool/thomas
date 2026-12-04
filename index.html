@@ -220,13 +220,17 @@
     @media(max-width:420px){.club-visual{grid-template-columns:1fr}.club-cover{max-width:170px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
     .question-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:32px 0}.question-card-grid article{max-width:580px}.question-card-grid img{display:block;width:100%;height:auto;border:1px solid var(--border)}.question-card-grid h3{font-family:"Noto Serif KR",serif;font-size:1.2rem;margin:20px 0 8px}.question-card-grid p{font-size:1rem;color:var(--muted);margin:0 0 20px}#question-cards>.body{max-width:740px;font-size:1rem}@media(max-width:700px){.question-card-grid{grid-template-columns:1fr;gap:36px}}
+
+    .school-brand-link{display:inline-flex;align-items:center;gap:5px;min-height:44px;white-space:nowrap}
+    .school-brand-link img{display:block;width:42px;height:auto;clip-path:ellipse(39.4% 40.9% at 50.8% 51.7%)}
+    .school-brand-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
   </style>
 </head>
 <body><a class="home-skip" href="#main">본문 바로가기</a>
 
   <!-- NAV -->
   <nav>
-    <a class="nav-logo" href="/">질문예술학교</a><button class="menu-toggle" aria-expanded="false" aria-controls="home-menu">메뉴</button>
+    <a class="nav-logo school-brand-link" href="/" aria-label="질문예술학교 홈페이지"><img src="/assets/question-school-mark.png" width="349" height="323" alt=""><span>질문예술학교</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="home-menu">메뉴</button>
     <ul id="home-menu" class="nav-links"><li><a href="#news">소식</a></li><li><a href="#question-cards">질문카드</a></li><li><a href="/webbook/">질문수업 웹북</a></li>
       <li><a href="https://blog.naver.com/gestaltcoach" target="_blank" rel="noopener">Blog</a></li>
       <li><a href="https://bookclub.questionschool.net/" target="_blank" rel="noopener">낭만북클럽</a></li>
