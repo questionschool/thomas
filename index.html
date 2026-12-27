@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="질문예술학교 · 인커리G. 질문술사 박영준의 강연과 코칭, 질문수업 웹북, 모두의 새벽 + 낭만북클럽 소식을 전합니다."/>
+  <meta name="description" content="질문예술학교 · 인커리G. 새해를 맞이하는 질문 노트와 뉴스레터 ‘질문술사의 편지’, 질문수업 강연록과 낭만북클럽 소식을 만나 보세요."/>
   <title>질문예술학교</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet"/>
-  <meta property="og:title" content="질문예술학교 · 인커리G"><meta property="og:description" content="《교사의 질문 바꾸기》와 《삶의 변화를 위한 질문수업》 강연록, 모두의 새벽 + 낭만북클럽 소식"><meta property="og:image" content="https://questionschool.net/webbook/assets/teacher/share.jpg"><link rel="canonical" href="https://questionschool.net/">
+  <meta property="og:title" content="질문예술학교 · 인커리G"><meta property="og:description" content="새해를 맞이하는 질문 노트를 열고, 뉴스레터 ‘질문술사의 편지’ 1호를 읽어 보세요. 질문수업 강연록과 낭만북클럽 소식도 전합니다."><meta property="og:image" content="https://questionschool.net/webbook/assets/teacher/share.jpg"><link rel="canonical" href="https://questionschool.net/">
   <style>
     :root {
       --ink: #1a1410;
@@ -203,7 +203,6 @@
 
     @media (max-width: 768px) {
       nav, .hero, section, .closing, footer { padding-left: 28px; padding-right: 28px; }
-      .nav-links { display: none; }
       .hero-image-wrap { width: 100%; }
       .hero-inner { padding: 48px 28px 60px; }
       .two-col, .three-one { grid-template-columns: 1fr; gap: 36px; }
@@ -216,10 +215,44 @@
     .club-visual{display:grid;grid-template-columns:minmax(100px,200px) 1fr;gap:24px;align-items:center}.club-cover{width:100%;height:auto;box-shadow:5px 8px 20px #21170c22}.club-visual .card{padding:25px}.club-visual h3{font-size:.9rem;margin-bottom:16px}.club-visual p{font-size:.83rem;margin-bottom:14px}.small-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:24px;font-size:.75rem}.small-links a{color:var(--muted)}
     a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
     @media(max-width:1100px){.nav-links{gap:16px}.club-visual{grid-template-columns:1fr}.club-cover{max-width:200px}.two-col{gap:36px}}
-    @media(max-width:768px){.menu-toggle{display:block}.nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:16px 28px;background:var(--paper);border-bottom:1px solid var(--border)}.nav-links.open a{display:block;padding:10px}.club-visual{grid-template-columns:minmax(95px,130px) 1fr;gap:15px}.club-visual .card{padding:15px}.hero{padding:0}.hero-inner{padding-left:28px;padding-right:28px}footer{gap:20px;flex-wrap:wrap}.btn{letter-spacing:.03em;padding:12px 20px}}
+    @media(max-width:768px){.club-visual{grid-template-columns:minmax(95px,130px) 1fr;gap:15px}.club-visual .card{padding:15px}.hero{padding:0}.hero-inner{padding-left:28px;padding-right:28px}footer{gap:20px;flex-wrap:wrap}.btn{letter-spacing:.03em;padding:12px 20px}}
     @media(max-width:420px){.club-visual{grid-template-columns:1fr}.club-cover{max-width:170px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
     .question-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:32px 0}.question-card-grid article{max-width:580px}.question-card-grid img{display:block;width:100%;height:auto;border:1px solid var(--border)}.question-card-grid h3{font-family:"Noto Serif KR",serif;font-size:1.2rem;margin:20px 0 8px}.question-card-grid p{font-size:1rem;color:var(--muted);margin:0 0 20px}#question-cards>.body{max-width:740px;font-size:1rem}@media(max-width:700px){.question-card-grid{grid-template-columns:1fr;gap:36px}}
+
+    /* 새 소식 */
+    #news { padding-block: clamp(48px, 6vw, 88px); }
+    #news > .label { margin-bottom: 30px; letter-spacing: .16em; font-weight: 400; }
+    .school-updates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(32px,4vw,72px); max-width:1320px; }
+    .school-updates article { display:flex; flex-direction:column; word-break:keep-all; }
+    .school-updates .news-image { width:100%; margin-bottom:24px; }
+    .school-updates img { border:1px solid var(--border); transition:border-color .2s; }
+    .school-updates .news-image:hover img { border-color:var(--accent); }
+    .school-updates h2 { font-size:clamp(1.35rem,2.2vw,2rem); margin-bottom:12px; letter-spacing:-.035em; text-wrap:balance; }
+    .school-updates .body { max-width:36em; color:#584f45; margin-bottom:24px; line-height:1.95; text-wrap:pretty; }
+    .school-updates .btn-group { margin-top:auto; gap:10px; }
+    .school-updates .btn { padding:12px clamp(14px,1.5vw,26px); font-weight:400; letter-spacing:.04em; }
+    .nav-links { white-space:nowrap; }
+    @media(max-width:1120px) {
+      nav { padding-inline:28px; }
+      .nav-links { gap:14px; }
+      .nav-links a { letter-spacing:0; }
+    }
+    @media(max-width:940px) {
+      .nav-links { display:none; }
+      .menu-toggle { display:block; }
+      .nav-links.open { display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0;
+        padding:16px 28px; background:var(--paper); border-bottom:1px solid var(--border);
+        max-height:calc(100vh - 86px); max-height:calc(100dvh - 86px); overflow-y:auto; }
+      .nav-links.open a { display:block; padding:10px; color:var(--ink); }
+    }
+    @media(max-width:768px) {
+      .school-updates { grid-template-columns:1fr; gap:44px; }
+      .school-updates .news-image { margin-bottom:18px; }
+      .school-updates h2 { font-size:clamp(1.3rem,5.6vw,1.7rem); }
+      .school-updates .btn { padding-inline:clamp(10px,3.5vw,22px); }
+      #news > .label { letter-spacing:.08em; gap:8px; }
+    }
 
     .school-brand-link{display:inline-flex;align-items:center;gap:5px;min-height:44px;white-space:nowrap}
     .school-brand-link img{display:block;width:42px;height:auto;clip-path:ellipse(39.4% 40.9% at 50.8% 51.7%)}
@@ -231,7 +264,10 @@
   <!-- NAV -->
   <nav>
     <a class="nav-logo school-brand-link" href="/" aria-label="질문예술학교 홈페이지"><img src="/assets/question-school-mark.png" width="349" height="323" alt=""><span>질문예술학교</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="home-menu">메뉴</button>
-    <ul id="home-menu" class="nav-links"><li><a href="#news">소식</a></li><li><a href="#question-cards">질문카드</a></li><li><a href="/webbook/">질문수업 웹북</a></li>
+    <ul id="home-menu" class="nav-links"><li><a href="#news">소식</a></li>
+      <li><a href="https://note.questionschool.net/" target="_blank" rel="noopener">질문 노트</a></li>
+      <li><a href="https://news.questionschool.net/" target="_blank" rel="noopener">뉴스레터</a></li>
+      <li><a href="#question-cards">질문카드</a></li><li><a href="/webbook/">질문수업 웹북</a></li>
       <li><a href="https://blog.naver.com/gestaltcoach" target="_blank" rel="noopener">Blog</a></li>
       <li><a href="https://bookclub.questionschool.net/" target="_blank" rel="noopener">낭만북클럽</a></li>
       <li><a href="http://pf.kakao.com/_XGbin" target="_blank" rel="noopener">카카오톡채널</a></li>
@@ -269,7 +305,30 @@
   </div>
 
   <main id="main">
-  <section id="news" aria-labelledby="teacher-news-title">
+  <section id="news" aria-labelledby="school-updates-title">
+    <div class="label" id="school-updates-title">질문예술학교 소식 · <time datetime="2026-12-27">2026.12.27</time></div>
+    <div class="school-updates">
+      <article aria-labelledby="note-news-title">
+        <a class="news-image" href="https://note.questionschool.net/" target="_blank" rel="noopener"><img src="https://note.questionschool.net/share/home.jpg?v=3" width="1200" height="630" loading="lazy" alt="새해를 맞이하는 질문 노트 열기"></a>
+        <h2 class="serif" id="note-news-title">질문 노트 사이트를 열었습니다</h2>
+        <p class="body">‘땡큐 질문 노트’에는 지난 한 해를 돌아보는 질문 여섯 개를, ‘웰컴 질문 노트’에는 새해를 그려 보는 질문 여섯 개를 담았습니다. 마음이 가는 질문부터 답해 보세요.</p>
+        <div class="btn-group">
+          <a class="btn btn-dark" href="https://note.questionschool.net/" target="_blank" rel="noopener">질문 노트 열기</a>
+          <a class="btn btn-line" href="https://note.questionschool.net/guide" target="_blank" rel="noopener">이용 가이드</a>
+        </div>
+      </article>
+      <article aria-labelledby="letter-news-title">
+        <a class="news-image" href="https://news.questionschool.net/letter001.html" target="_blank" rel="noopener"><img src="https://news.questionschool.net/assets/letter-writer-share.jpg?v=3" width="1200" height="630" loading="lazy" alt="질문술사의 편지 제1호 읽기"></a>
+        <h2 class="serif" id="letter-news-title">뉴스레터 1호를 발행했습니다</h2>
+        <p class="body">“2027년 새해, 당신이 간절히 바라는 것은 무엇입니까?” 지평의 첫 편지 「새해를 맞이하기 전에 머무를 질문」을 읽고 답신으로 새해 소망을 들려주세요.</p>
+        <div class="btn-group">
+          <a class="btn btn-dark" href="https://news.questionschool.net/letter001.html" target="_blank" rel="noopener">첫 편지 읽기</a>
+          <a class="btn btn-line" href="https://note.questionschool.net/#subscribe" target="_blank" rel="noopener">뉴스레터 구독하기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="teacher-news" aria-labelledby="teacher-news-title">
     <div class="label">질문예술학교 소식 · <time datetime="2026-12-05">2026.12.05</time></div>
     <div class="two-col lecture-news">
       <div><span class="badge-closed">강연록 2 공개</span>
