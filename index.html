@@ -238,7 +238,7 @@
       .nav-links { gap:14px; }
       .nav-links a { letter-spacing:0; }
     }
-    @media(max-width:940px) {
+    @media(max-width:1160px) {
       .nav-links { display:none; }
       .menu-toggle { display:block; }
       .nav-links.open { display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0;
@@ -257,6 +257,44 @@
     .school-brand-link{display:inline-flex;align-items:center;gap:5px;min-height:44px;white-space:nowrap}
     .school-brand-link img{display:block;width:42px;height:auto;clip-path:ellipse(39.4% 40.9% at 50.8% 51.7%)}
     .school-brand-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  
+    /* Shared membership stays on note.questionschool.net. */
+    nav{gap:16px}
+    .nav-links{margin-left:auto;gap:clamp(14px,1.55vw,28px)}
+    .account-area{flex:0 0 165px;height:44px;margin-left:8px;position:relative}
+    .account-area iframe{display:block;border:0;width:100%;height:44px;background:transparent;visibility:hidden}
+    .account-area.is-member iframe{visibility:visible}
+    .guest-links{display:flex;justify-content:flex-end;align-items:center;gap:14px;position:absolute;inset:0}
+    .account-area.is-member .guest-links{display:none}
+    .guest-links a{white-space:nowrap;color:var(--ink);font-size:13px;font-weight:500;line-height:1.4;text-decoration:none;padding:10px 0}
+    .guest-links a:hover{text-decoration:underline}
+    .guest-links .sign-up{border-radius:24px;background:var(--ink);color:var(--paper);padding:10px 16px}
+    .guest-links .sign-up:hover{background:var(--accent);text-decoration:none}
+    .guest-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    @media(max-width:1370px){nav{padding-inline:28px}.nav-links{gap:14px}.nav-links a{letter-spacing:0}}
+    @media(max-width:1160px){
+      .account-area{margin-left:auto;order:2}
+      .menu-toggle{order:3;min-height:38px;white-space:nowrap}
+    }
+    @media(max-width:560px){
+      nav{padding:10px 16px;gap:11px}
+      .school-brand-link{font-size:15px;gap:2px}
+      .school-brand-link img{width:34px}
+      .account-area{flex-basis:136px}
+      .guest-links{gap:10px}
+      .guest-links .sign-up{padding:8px 12px}
+      .menu-toggle{padding:7px 9px;min-height:34px;font-size:13px}
+    }
+    @media(max-width:380px){
+      nav{padding-inline:10px;gap:6px}
+      .school-brand-link{font-size:13px}
+      .school-brand-link img{width:29px}
+      .account-area{flex-basis:125px}
+      .guest-links{gap:8px}
+      .guest-links a{font-size:12px}
+      .guest-links .sign-up{padding-inline:10px}
+    }
+    @media(max-width:319px){.school-brand-link span{display:none}}
   </style>
 </head>
 <body><a class="home-skip" href="#main">본문 바로가기</a>
@@ -273,6 +311,13 @@
       <li><a href="http://pf.kakao.com/_XGbin" target="_blank" rel="noopener">카카오톡채널</a></li>
       <li><a href="mailto:thomas@questionschool.net">email 문의</a></li>
     </ul>
+    <div class="account-area" aria-label="회원 메뉴" role="group">
+      <div class="guest-links">
+        <a href="https://note.questionschool.net/?school=home#login">로그인</a>
+        <a class="sign-up" href="https://note.questionschool.net/?school=home#join">회원가입</a>
+      </div>
+      <iframe id="school-account" title="질문예술학교 내 계정" width="165" height="44" referrerpolicy="no-referrer"></iframe>
+    </div>
   </nav>
 
   <!-- HERO -->
@@ -442,5 +487,15 @@
     </span>
   </footer>
 
-<script>const menu=document.querySelector('.menu-toggle'),links=document.querySelector('.nav-links');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});</script></body>
+<script>const menu=document.querySelector('.menu-toggle'),links=document.querySelector('.nav-links');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});</script><script>
+  const accountFrame=document.getElementById('school-account');
+  const noteOrigin='https://note.questionschool.net';
+  window.addEventListener('message',event=>{
+    if(event.origin!==noteOrigin||event.source!==accountFrame.contentWindow||event.data?.type!=='school:account')return;
+    accountFrame.parentElement.classList.toggle('is-member',event.data.active===true);
+  });
+  accountFrame.src=noteOrigin+'/school-account';
+  window.addEventListener('pageshow',e=>{if(e.persisted)accountFrame.src=noteOrigin+'/school-account'});
+</script>
+</body>
 </html>
