@@ -155,3 +155,17 @@ dialog{color:var(--ink);background:var(--paper);border:1px solid #c8c0af;border-
 @media(max-width:640px){.mast-branding{align-self:stretch}}
 .school-home{display:inline-flex;flex:0 0 44px;height:44px;align-items:center;justify-content:center;border-radius:50%}
 .school-home img{display:block;width:42px;height:auto;clip-path:ellipse(39.4% 40.9% at 50.8% 51.7%)}
+
+.member-tag{display:inline-block;font:600 11px/1.4 var(--sans);background:#f0e8dd;color:var(--wine);border-radius:4px;padding:1px 4px;margin-left:5px;vertical-align:middle;white-space:nowrap}
+.ghost .member-tag{margin:0}
+.letter-invite{margin-block:-20px 54px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;background:#f3eee5;border-radius:12px}
+.letter-invite h2{margin:0;font:700 1.4rem/1.5 var(--serif);letter-spacing:-.04em}
+.letter-invite p{margin:6px 0 0;line-height:1.7;font-size:.95rem;color:var(--mute);word-break:keep-all}
+.letter-invite .actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:0}
+.letter-invite a{margin:0}
+.wb-privacy{max-width:740px;margin-block:54px;font:1rem/1.9 var(--sans)}
+.wb-privacy h2{font:700 1.25rem/1.5 var(--serif);margin-top:2em}
+.wb-privacy a{color:var(--wine);text-decoration:underline}
+.shelf .section-head{gap:10px;flex-wrap:wrap}
+.shelf .section-head>span{font:400 .86rem/1.6 var(--sans);word-break:keep-all;letter-spacing:0;color:var(--mute)}
+@media(max-width:610px){.shelf .section-head{display:grid;gap:6px}.letter-invite{padding:20px;gap:17px;margin-block:-10px 38px}.letter-invite .actions{gap:16px}.letter-invite .action{padding:10px 13px;font-size:.86rem}.actions .ghost[data-download]{gap:4px}.ghost .member-tag{font-size:10px}}
