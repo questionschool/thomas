@@ -232,6 +232,14 @@
     .school-updates .body { max-width:36em; color:#584f45; margin-bottom:24px; line-height:1.95; text-wrap:pretty; }
     .school-updates .btn-group { margin-top:auto; gap:10px; }
     .school-updates .btn { padding:12px clamp(14px,1.5vw,26px); font-weight:400; letter-spacing:.04em; }
+    .school-updates .news-feature { grid-column:1 / -1; }
+    .news-feature h2 a { color:inherit; text-decoration:none; }
+    .news-feature h2 a:hover { color:var(--accent); }
+    .news-feature time { white-space:nowrap; }
+    @media(min-width:769px) {
+      .school-updates .news-feature { display:grid; grid-template-columns:inherit; column-gap:inherit; align-items:center; }
+      .news-feature .news-image { margin-bottom:0; }
+    }
     .nav-links { white-space:nowrap; }
     @media(max-width:1120px) {
       nav { padding-inline:28px; }
@@ -351,8 +359,19 @@
 
   <main id="main">
   <section id="news" aria-labelledby="school-updates-title">
-    <div class="label" id="school-updates-title">질문예술학교 소식 · <time datetime="2026-12-27">2026.12.27</time></div>
+    <div class="label" id="school-updates-title">질문예술학교 소식 · <time datetime="2026-12-30">2026.12.30</time></div>
     <div class="school-updates">
+      <article class="news-feature" aria-labelledby="thanks-news-title">
+        <a class="news-image" href="https://news.questionschool.net/letter002.html" target="_blank" rel="noopener"><img src="https://news.questionschool.net/assets/thanks2026-share.jpg" width="1200" height="630" loading="lazy" alt="Thanks2026 온라인 송년회 초대장 · 질문술사의 편지 2호 읽기"></a>
+        <div>
+          <h2 class="serif" id="thanks-news-title"><a href="https://news.questionschool.net/letter002.html" target="_blank" rel="noopener">Thanks 질문예술학교 온라인 송년회를 진행합니다.</a></h2>
+          <p class="body"><time datetime="2026-12-31T22:26:00+09:00">12월 31일(목) 밤 10시 26분</time>부터 <time datetime="2027-01-01T00:27:00+09:00">새해 첫날 0시 27분</time>까지 줌에서 한 해를 돌아보고 새해를 맞이해요. 지평의 두 번째 편지에 함께 나눌 질문과 초대장을 담았습니다.</p>
+          <div class="btn-group">
+            <a class="btn btn-dark" href="https://news.questionschool.net/letter002.html" target="_blank" rel="noopener">뉴스레터 2호 읽기</a>
+            <a class="btn btn-line" href="https://news.questionschool.net/thanks2026" target="_blank" rel="noopener">송년회 참가 신청</a>
+          </div>
+        </div>
+      </article>
       <article aria-labelledby="note-news-title">
         <a class="news-image" href="https://note.questionschool.net/" target="_blank" rel="noopener"><img src="https://note.questionschool.net/share/home.jpg?v=3" width="1200" height="630" loading="lazy" alt="새해를 맞이하는 질문 노트 열기"></a>
         <h2 class="serif" id="note-news-title">질문 노트 사이트를 열었습니다</h2>
